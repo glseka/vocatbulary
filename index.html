@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vocatbulary</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & Fraunces as editorial fallbacks for Atlanta Display, plus Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    @font-face {
+      font-family: 'Atlanta Display';
+      src: local('Atlanta Display'), local('AtlantaDisplay'), local('Atlanta Display Regular');
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #F5EAD8;
+      --surface: #FFFDF8;
+      --surface-alt: #EDE0C7;
+      --text: #1F3B60;
+      --text-muted: #455D7D;
+      --primary: #FFC24F;
+      --primary-text: #1F3B60;
+      --accent: #1F3B60;
+      --border: #1F3B60;
+      --confetti-1: #FFC24F;
+      --confetti-2: #1F3B60;
+      --confetti-3: #F5EAD8;
+      --confetti-4: #E09F3E;
+      --pattern-color: rgba(31, 59, 96, 0.14);
+      --pattern-color-2: rgba(255, 194, 79, 0.28);
+      --pattern-hex: #1F3B60;
+    }
+
+    /* ==================== 8 THEMES ==================== */
+    /* 1. Seaside Sunset (light) */
+    [data-theme="seaside-sunset"] {
+      --bg: #F7ECF6;
+      --surface: #FFFFFF;
+      --surface-alt: #DBBDDC;
+      --text: #200808;
+      --text-muted: #451616;
+      --primary: #F47358;
+      --primary-text: #200808;
+      --accent: #99A5CD;
+      --border: #451616;
+      --confetti-1: #F47358;
+      --confetti-2: #DBBDDC;
+      --confetti-3: #99A5CD;
+      --confetti-4: #451616;
+      --pattern-color: rgba(153, 165, 205, 0.30);
+      --pattern-color-2: rgba(244, 115, 88, 0.20);
+      --pattern-hex: #99A5CD;
+    }
+
+    /* 2. Flower Portrait (light) */
+    [data-theme="flower-portrait"] {
+      --bg: #EED4D1;
+      --surface: #FFF9F8;
+      --surface-alt: #E5C1BD;
+      --text: #432033;
+      --text-muted: #323C31;
+      --primary: #AF6384;
+      --primary-text: #FFFFFF;
+      --accent: #976D90;
+      --border: #432033;
+      --confetti-1: #AF6384;
+      --confetti-2: #976D90;
+      --confetti-3: #432033;
+      --confetti-4: #323C31;
+      --pattern-color: rgba(151, 109, 144, 0.24);
+      --pattern-color-2: rgba(175, 99, 132, 0.18);
+      --pattern-hex: #976D90;
+    }
+
+    /* 3. Campus Cat (LIGHT mode) */
+    [data-theme="campus-cat"] {
+      --bg: #E9E0B5;
+      --surface: #F7F2DC;
+      --surface-alt: #DFD4A0;
+      --text: #290F0F;
+      --text-muted: #5C3A3A;
+      --primary: #3C87B1;
+      --primary-text: #FFFFFF;
+      --accent: #290F0F;
+      --border: #290F0F;
+      --confetti-1: #3C87B1;
+      --confetti-2: #290F0F;
+      --confetti-3: #E9E0B5;
+      --confetti-4: #6FB3D8;
+      --pattern-color: rgba(60, 135, 177, 0.22);
+      --pattern-color-2: rgba(41, 15, 15, 0.14);
+      --pattern-hex: #3C87B1;
+    }
+
+    /* 4. Sweet Blue (DARK mode) */
+    [data-theme="sweet-blue"] {
+      --bg: #524480;
+      --surface: #3E3363;
+      --surface-alt: #4A6A8A;
+      --text: #F5EFA8;
+      --text-muted: #E3DCF2;
+      --primary: #C48EC0;
+      --primary-text: #2A2244;
+      --accent: #F5EFA8;
+      --border: #F5EFA8;
+      --confetti-1: #F5EFA8;
+      --confetti-2: #C48EC0;
+      --confetti-3: #4A6A8A;
+      --confetti-4: #8FAED0;
+      --pattern-color: rgba(245, 239, 168, 0.14);
+      --pattern-color-2: rgba(196, 142, 192, 0.22);
+      --pattern-hex: #C48EC0;
+    }
+
+    /* 5. Nightlight (LIGHT mode) */
+    [data-theme="nightlight"] {
+      --bg: #FFF8F0;
+      --surface: #FFFFFF;
+      --surface-alt: #FFEBD6;
+      --text: #4E0110;
+      --text-muted: #7C3340;
+      --primary: #FF8811;
+      --primary-text: #4E0110;
+      --accent: #62C370;
+      --border: #4E0110;
+      --confetti-1: #FF8811;
+      --confetti-2: #62C370;
+      --confetti-3: #4E0110;
+      --confetti-4: #FFB15C;
+      --pattern-color: rgba(255, 136, 17, 0.20);
+      --pattern-color-2: rgba(98, 195, 112, 0.20);
+      --pattern-hex: #FF8811;
+    }
+
+    /* 6. Cool Lime (light) */
+    [data-theme="cool-lime"] {
+      --bg: #C7D1DD;
+      --surface: #F7F9FC;
+      --surface-alt: #DCE4EE;
+      --text: #023370;
+      --text-muted: #0251B0;
+      --primary: #D1FF42;
+      --primary-text: #023370;
+      --accent: #0251B0;
+      --border: #0251B0;
+      --confetti-1: #D1FF42;
+      --confetti-2: #0251B0;
+      --confetti-3: #FFFFFF;
+      --confetti-4: #4F88D1;
+      --pattern-color: rgba(2, 81, 176, 0.16);
+      --pattern-color-2: rgba(209, 255, 66, 0.35);
+      --pattern-hex: #0251B0;
+    }
+
+    /* 7. Calmness (light) */
+    [data-theme="calmness"] {
+      --bg: #F5EAD8;
+      --surface: #FFFDF8;
+      --surface-alt: #EDE0C7;
+      --text: #1F3B60;
+      --text-muted: #3A567C;
+      --primary: #FFC24F;
+      --primary-text: #1F3B60;
+      --accent: #1F3B60;
+      --border: #1F3B60;
+      --confetti-1: #FFC24F;
+      --confetti-2: #1F3B60;
+      --confetti-3: #E6A935;
+      --confetti-4: #456A9B;
+      --pattern-color: rgba(31, 59, 96, 0.14);
+      --pattern-color-2: rgba(255, 194, 79, 0.28);
+      --pattern-hex: #1F3B60;
+    }
+
+    /* 8. Winter Classic (light) */
+    [data-theme="winter-classic"] {
+      --bg: #F6FFEA;
+      --surface: #FFFFFF;
+      --surface-alt: #FFDE97;
+      --text: #2B1F1E;
+      --text-muted: #7C2325;
+      --primary: #FA855A;
+      --primary-text: #2B1F1E;
+      --accent: #61C4DB;
+      --border: #CA3537;
+      --confetti-1: #FA855A;
+      --confetti-2: #CA3537;
+      --confetti-3: #61C4DB;
+      --confetti-4: #FFDE97;
+      --pattern-color: rgba(97, 196, 219, 0.28);
+      --pattern-color-2: rgba(250, 133, 90, 0.20);
+      --pattern-hex: #61C4DB;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #bg-pattern-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 1;
+      transition: background-color 0.25s ease;
+    }
+
+    .font-display {
+      font-family: 'Atlanta Display', 'Fraunces', 'Playfair Display', Georgia, serif;
+    }
+
+    /* ==================== 10 PATTERNS ==================== */
+    .pat-none {
+      background: transparent;
+    }
+
+    .pat-stripes {
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 52px,
+        var(--pattern-color) 52px,
+        var(--pattern-color) 104px
+      );
+    }
+
+    .pat-plaid {
+      background-image:
+        repeating-linear-gradient(0deg, var(--pattern-color) 0px, var(--pattern-color) 42px, transparent 42px, transparent 118px),
+        repeating-linear-gradient(90deg, var(--pattern-color-2) 0px, var(--pattern-color-2) 42px, transparent 42px, transparent 118px);
+    }
+
+    .pat-checkers {
+      background-image:
+        linear-gradient(45deg, var(--pattern-color) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--pattern-color) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--pattern-color) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--pattern-color) 75%);
+      background-size: 72px 72px;
+      background-position: 0 0, 0 36px, 36px -36px, -36px 0px;
+    }
+
+    .pat-masked {
+      background-color: var(--pattern-hex);
+      opacity: 0.22;
+      -webkit-mask-repeat: repeat;
+      mask-repeat: repeat;
+    }
+
+    .pat-swirls {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Cpath d='M20 0 C55 60,-15 120,20 180 C35 210,25 228,20 240' fill='none' stroke='black' stroke-width='16'/%3E%3Cpath d='M60 0 C95 60,25 120,60 180 C75 210,65 228,60 240' fill='none' stroke='black' stroke-width='14'/%3E%3Cpath d='M100 0 C135 60,65 120,100 180 C115 210,105 228,100 240' fill='none' stroke='black' stroke-width='16'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Cpath d='M20 0 C55 60,-15 120,20 180 C35 210,25 228,20 240' fill='none' stroke='black' stroke-width='16'/%3E%3Cpath d='M60 0 C95 60,25 120,60 180 C75 210,65 228,60 240' fill='none' stroke='black' stroke-width='14'/%3E%3Cpath d='M100 0 C135 60,65 120,100 180 C115 210,105 228,100 240' fill='none' stroke='black' stroke-width='16'/%3E%3C/svg%3E");
+      -webkit-mask-size: 160px 320px;
+      mask-size: 160px 320px;
+    }
+
+    .pat-stars-bold {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M30 8 L36 24 L53 24 L39 34 L44 50 L30 40 L16 50 L21 34 L7 24 L24 24 Z' fill='black'/%3E%3Cpath d='M90 68 L96 84 L113 84 L99 94 L104 110 L90 100 L76 110 L81 94 L67 84 L84 84 Z' fill='black'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M30 8 L36 24 L53 24 L39 34 L44 50 L30 40 L16 50 L21 34 L7 24 L24 24 Z' fill='black'/%3E%3Cpath d='M90 68 L96 84 L113 84 L99 94 L104 110 L90 100 L76 110 L81 94 L67 84 L84 84 Z' fill='black'/%3E%3C/svg%3E");
+      -webkit-mask-size: 120px 120px;
+      mask-size: 120px 120px;
+    }
+
+    .pat-stars-small {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M20 12 L22 18 L28 18 L23 22 L25 28 L20 24 L15 28 L17 22 L12 18 L18 18 Z' fill='black'/%3E%3Cpath d='M60 52 L62 58 L68 58 L63 62 L65 68 L60 64 L55 68 L57 62 L52 58 L58 58 Z' fill='black'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M20 12 L22 18 L28 18 L23 22 L25 28 L20 24 L15 28 L17 22 L12 18 L18 18 Z' fill='black'/%3E%3Cpath d='M60 52 L62 58 L68 58 L63 62 L65 68 L60 64 L55 68 L57 62 L52 58 L58 58 Z' fill='black'/%3E%3C/svg%3E");
+      -webkit-mask-size: 80px 80px;
+      mask-size: 80px 80px;
+    }
+
+    .pat-cat-doodles {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg transform='translate(42,40) rotate(-18)'%3E%3Cpath d='M-22 6 L-20 -18 L-6 -8 Q0 -11 6 -8 L20 -18 L22 6 Q22 22 0 22 Q-22 22 -22 6 Z' fill='black'/%3E%3Ccircle cx='-8' cy='5' r='3.5' fill='white'/%3E%3Ccircle cx='8' cy='5' r='3.5' fill='white'/%3E%3Cpath d='M-8 14 L-18 16 M8 14 L18 16' stroke='white' stroke-width='2'/%3E%3C/g%3E%3Cg transform='translate(118,118) rotate(22)'%3E%3Cpath d='M-22 6 L-20 -18 L-6 -8 Q0 -11 6 -8 L20 -18 L22 6 Q22 22 0 22 Q-22 22 -22 6 Z' fill='black'/%3E%3Ccircle cx='-8' cy='5' r='3.5' fill='white'/%3E%3Ccircle cx='8' cy='5' r='3.5' fill='white'/%3E%3Cpath d='M-8 14 L-18 16 M8 14 L18 16' stroke='white' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg transform='translate(42,40) rotate(-18)'%3E%3Cpath d='M-22 6 L-20 -18 L-6 -8 Q0 -11 6 -8 L20 -18 L22 6 Q22 22 0 22 Q-22 22 -22 6 Z' fill='black'/%3E%3Ccircle cx='-8' cy='5' r='3.5' fill='white'/%3E%3Ccircle cx='8' cy='5' r='3.5' fill='white'/%3E%3Cpath d='M-8 14 L-18 16 M8 14 L18 16' stroke='white' stroke-width='2'/%3E%3C/g%3E%3Cg transform='translate(118,118) rotate(22)'%3E%3Cpath d='M-22 6 L-20 -18 L-6 -8 Q0 -11 6 -8 L20 -18 L22 6 Q22 22 0 22 Q-22 22 -22 6 Z' fill='black'/%3E%3Ccircle cx='-8' cy='5' r='3.5' fill='white'/%3E%3Ccircle cx='8' cy='5' r='3.5' fill='white'/%3E%3Cpath d='M-8 14 L-18 16 M8 14 L18 16' stroke='white' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+      -webkit-mask-size: 160px 160px;
+      mask-size: 160px 160px;
+    }
+
+    .pat-sparkle-grid {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='22' fill='black'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='22' fill='black'/%3E%3C/svg%3E");
+      -webkit-mask-size: 64px 64px;
+      mask-size: 64px 64px;
+    }
+
+    .pat-dot-grid {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cellipse cx='28' cy='28' rx='22' ry='20' fill='black'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cellipse cx='28' cy='28' rx='22' ry='20' fill='black'/%3E%3C/svg%3E");
+      -webkit-mask-size: 56px 56px;
+      mask-size: 56px 56px;
+    }
+
+    .pat-custom {
+      background-size: 220px auto;
+      background-repeat: repeat;
+    }
+
+    /* ==================== UI COMPONENTS ==================== */
+    .v-card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .v-card-alt {
+      background-color: var(--surface-alt);
+      border: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    .v-btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .v-btn-primary:hover { transform: translateY(-1px); }
+    .v-btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14); }
+
+    .v-btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .v-btn-secondary:hover { background-color: var(--surface-alt); }
+    .v-btn-secondary:active { transform: translateY(2px); }
+
+    .v-input {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .v-badge {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    /* 3D Flashcard Flip */
+    .flip-perspective { perspective: 1200px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float { animation: floaty 3.5s ease-in-out infinite; }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="min-h-screen" data-theme="calmness">
+  <div id="bg-pattern-layer" class="pat-stripes"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="toast-container" class="fixed bottom-24 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Minimal Header -->
+  <header class="sticky top-0 z-40 border-b-2" style="background-color: var(--surface); border-color: var(--border);">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-center sm:justify-start">
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 cursor-pointer focus:outline-none">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center border-2" style="background-color: var(--primary); border-color: var(--border); color: var(--primary-text);">
+          <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 30 L12 12 L26 22 Q32 20 38 22 L52 12 L52 30 Q52 50 32 50 Q12 50 12 30 Z" />
+            <circle cx="24" cy="34" r="2.5" fill="currentColor" stroke="none" />
+            <circle cx="40" cy="34" r="2.5" fill="currentColor" stroke="none" />
+            <path d="M28 40 Q32 44 36 40" stroke-width="3" />
+          </svg>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">vocatbulary</h1>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 pb-28 space-y-6">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="space-y-6">
+      <div class="v-card rounded-3xl p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <!-- Editable Picture -->
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div class="relative w-full max-w-xs aspect-square rounded-3xl overflow-hidden border-2 flex items-center justify-center" style="background-color: var(--surface-alt); border-color: var(--border);">
+            <img id="home-custom-image" src="" alt="Home" class="hidden w-full h-full object-cover" />
+            <div id="home-default-cat" class="p-6 animate-float">
+              <svg viewBox="0 0 200 200" class="w-44 h-44" fill="none">
+                <path d="M162 34 L165 44 L175 47 L165 50 L162 60 L159 50 L149 47 L159 44 Z" fill="var(--primary)" />
+                <ellipse cx="100" cy="148" rx="46" ry="34" fill="var(--surface)" stroke="var(--text)" stroke-width="5" />
+                <path d="M142 158 C170 158 180 130 165 112" stroke="var(--text)" stroke-width="6" stroke-linecap="round" />
+                <path d="M56 96 L54 54 L82 74 Q100 68 118 74 L146 54 L144 96 Q144 128 100 128 Q56 128 56 96 Z" fill="var(--surface)" stroke="var(--text)" stroke-width="5" stroke-linejoin="round" />
+                <path d="M62 68 L62 84 L74 78 Z" fill="var(--primary)" />
+                <path d="M138 68 L138 84 L126 78 Z" fill="var(--primary)" />
+                <circle cx="84" cy="96" r="5" fill="var(--text)" />
+                <circle cx="116" cy="96" r="5" fill="var(--text)" />
+                <path d="M96 104 L104 104 L100 109 Z" fill="var(--text)" />
+                <path d="M93 111 Q96.5 115 100 110 Q103.5 115 107 111" stroke="var(--text)" stroke-width="3" stroke-linecap="round" />
+                <path d="M72 146 L100 152 L128 146 L128 168 L100 174 L72 168 Z" fill="var(--accent)" stroke="var(--text)" stroke-width="4" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-2">
+              <label class="v-btn-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+                Edit
+                <input type="file" id="image-upload-input" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" id="remove-image-btn" onclick="removeHomeImage()" class="hidden v-btn-secondary px-2.5 py-1.5 rounded-xl text-xs font-bold">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Actions & Stats -->
+        <div class="md:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="openAddWordModal()" class="v-btn-primary px-5 py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2">
+              <span>+ Add Word</span>
+            </button>
+            <button type="button" onclick="openSuggestModal()" class="v-btn-secondary px-5 py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2">
+              <span>Suggest Words</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="v-card-alt rounded-2xl p-3 text-center">
+              <div id="stat-total-words" class="font-display text-2xl font-extrabold">0</div>
+              <div class="text-xs font-semibold opacity-75">Words</div>
+            </div>
+            <div class="v-card-alt rounded-2xl p-3 text-center">
+              <div id="stat-bookmarked" class="font-display text-2xl font-extrabold">0</div>
+              <div class="text-xs font-semibold opacity-75">★</div>
+            </div>
+            <div class="v-card-alt rounded-2xl p-3 text-center">
+              <div id="stat-games-played" class="font-display text-2xl font-extrabold">0</div>
+              <div class="text-xs font-semibold opacity-75">Played</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Themes (8) & Patterns (10 + Custom Uploads) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="v-card rounded-3xl p-5 space-y-4">
+          <h2 class="font-display text-xl font-bold">Themes</h2>
+          <div id="theme-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="v-card rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-xl font-bold">Patterns</h2>
+            <label class="v-btn-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+              + Upload
+              <input type="file" id="bg-upload-input" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div id="pattern-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Merriam-Webster API Keys -->
+      <div class="v-card rounded-3xl overflow-hidden">
+        <button type="button" onclick="toggleMWDrawer()" class="w-full px-5 py-4 flex items-center justify-between font-display text-lg font-bold">
+          <span>Merriam-Webster API Keys</span>
+          <span id="mw-drawer-arrow" class="text-sm font-sans font-bold">▼</span>
+        </button>
+        <div id="mw-drawer-body" class="hidden px-5 pb-5 space-y-3 border-t-2" style="border-color: var(--border);">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
+            <div>
+              <label class="text-xs font-bold block mb-1">Collegiate Dictionary Key</label>
+              <input id="mw-dict-key-input" type="password" placeholder="Paste Dictionary key" class="v-input w-full px-3 py-2 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="text-xs font-bold block mb-1">Collegiate Thesaurus Key</label>
+              <input id="mw-thes-key-input" type="password" placeholder="Paste Thesaurus key" class="v-input w-full px-3 py-2 rounded-xl text-xs" />
+            </div>
+          </div>
+          <div class="flex justify-between items-center gap-2">
+            <a href="https://dictionaryapi.com/" target="_blank" rel="noopener noreferrer" class="text-xs underline font-semibold opacity-80">dictionaryapi.com</a>
+            <button type="button" onclick="saveMWKeys()" class="v-btn-primary px-4 py-1.5 rounded-xl text-xs font-bold">Save Keys</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backup -->
+      <div class="v-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <h2 class="font-display text-lg font-bold">Backup</h2>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportJSON()" class="v-btn-secondary px-3.5 py-2 rounded-xl text-xs font-bold">Export JSON</button>
+          <button type="button" onclick="exportCSV()" class="v-btn-secondary px-3.5 py-2 rounded-xl text-xs font-bold">Export CSV</button>
+          <label class="v-btn-primary px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
+            Import JSON
+            <input type="file" id="import-json-input" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRACTICE ==================== -->
+    <section id="view-practice" class="hidden space-y-6">
+      <!-- Hub -->
+      <div id="practice-hub-view" class="space-y-4">
+        <h2 class="font-display text-3xl font-extrabold px-1">Practice</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <button type="button" onclick="openWordSelector('flashcards')" class="v-card rounded-3xl p-5 text-left hover:scale-[1.01] transition-transform">
+            <div class="font-display text-xl font-extrabold">Flashcards</div>
+            <div class="text-xs opacity-70 mt-1">← Missed · Flip · Got it →</div>
+          </button>
+          <button type="button" onclick="openWordSelector('multiple-choice')" class="v-card rounded-3xl p-5 text-left hover:scale-[1.01] transition-transform">
+            <div class="font-display text-xl font-extrabold">Multiple Choice</div>
+          </button>
+          <button type="button" onclick="openWordSelector('match-meaning')" class="v-card rounded-3xl p-5 text-left hover:scale-[1.01] transition-transform">
+            <div class="font-display text-xl font-extrabold">Match the Meaning</div>
+          </button>
+          <button type="button" onclick="openWordSelector('match-synonym')" class="v-card rounded-3xl p-5 text-left hover:scale-[1.01] transition-transform">
+            <div class="font-display text-xl font-extrabold">Match the Synonym</div>
+          </button>
+          <button type="button" onclick="openWordSelector('match-antonym')" class="v-card rounded-3xl p-5 text-left hover:scale-[1.01] transition-transform">
+            <div class="font-display text-xl font-extrabold">Match the Antonym</div>
+          </button>
+          <button type="button" onclick="openWordSelector('write-meaning')" class="v-card rounded-3xl p-5 text-left hover:scale-[1.01] transition-transform">
+            <div class="font-display text-xl font-extrabold">Write the Meaning</div>
+          </button>
+          <button type="button" onclick="openWordSelector('use-sentence')" class="v-card rounded-3xl p-5 text-left hover:scale-[1.01] transition-transform sm:col-span-2 lg:col-span-3">
+            <div class="font-display text-xl font-extrabold">Use It in a Sentence</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Word Selector -->
+      <div id="word-selector-view" class="hidden v-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="selector-game-title" class="font-display text-2xl font-extrabold">Select Words</h3>
+          <button type="button" onclick="backToPracticeHub()" class="v-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold">← Back</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="selectAllWords()" class="v-btn-primary px-3 py-1.5 rounded-xl text-xs font-bold">Choose All</button>
+          <button type="button" onclick="selectBookmarkedWords()" class="v-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold">★ Bookmarked</button>
+          <button type="button" onclick="selectReviewWords()" class="v-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold">Needs Review</button>
+          <button type="button" onclick="clearSelectedWords()" class="v-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold">Clear</button>
+        </div>
+        <div id="selector-word-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1"></div>
+        <div class="flex justify-end pt-2">
+          <button type="button" onclick="startSelectedGame()" class="v-btn-primary px-6 py-3 rounded-2xl text-sm font-bold">Start →</button>
+        </div>
+      </div>
+
+      <!-- Active Game Stage -->
+      <div id="game-stage-view" class="hidden v-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="backToPracticeHub()" class="v-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold">✕</button>
+            <h3 id="active-game-title" class="font-display text-xl sm:text-2xl font-extrabold"></h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span id="game-progress" class="v-badge px-2.5 py-1 rounded-full">1/1</span>
+            <span id="game-live-score" class="v-badge px-2.5 py-1 rounded-full">0</span>
+          </div>
+        </div>
+        <div id="game-body"></div>
+      </div>
+
+      <!-- Score Screen -->
+      <div id="game-score-view" class="hidden v-card rounded-3xl p-8 text-center space-y-4">
+        <div id="score-cat-graphic" class="flex justify-center"></div>
+        <div id="score-headline" class="font-display text-5xl font-extrabold">0%</div>
+        <div id="score-value" class="v-badge inline-block px-4 py-1 rounded-full text-sm font-bold">0/0</div>
+        <div class="flex justify-center gap-3 pt-2">
+          <button type="button" onclick="startSelectedGame()" class="v-btn-secondary px-5 py-2.5 rounded-2xl text-sm font-bold">Play Again</button>
+          <button type="button" onclick="backToPracticeHub()" class="v-btn-primary px-5 py-2.5 rounded-2xl text-sm font-bold">Done</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MY DICTIONARY ==================== -->
+    <section id="view-dictionary" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-display text-3xl font-extrabold">My Dictionary</h2>
+        <button type="button" onclick="openAddWordModal()" class="v-btn-primary px-4 py-2 rounded-2xl text-xs font-bold">+ Add Word</button>
+      </div>
+
+      <!-- Search, Sort, Filters -->
+      <div class="v-card rounded-3xl p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input id="dict-search" oninput="renderDictionary()" type="search" placeholder="Search words..." class="v-input sm:col-span-6 px-4 py-2.5 rounded-2xl text-sm font-semibold focus:outline-none" />
+          <select id="dict-sort" onchange="renderDictionary()" class="v-input sm:col-span-3 px-3 py-2.5 rounded-2xl text-xs font-bold focus:outline-none">
+            <option value="alpha">A – Z</option>
+            <option value="newest">Newest → Oldest</option>
+            <option value="oldest">Oldest → Newest</option>
+          </select>
+          <select id="dict-pos-filter" onchange="renderDictionary()" class="v-input sm:col-span-3 px-3 py-2.5 rounded-2xl text-xs font-bold focus:outline-none">
+            <option value="all">All POS</option>
+            <option value="noun">Noun</option>
+            <option value="verb">Verb</option>
+            <option value="adjective">Adjective</option>
+            <option value="adverb">Adverb</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setDictFilter('all')" data-filter="all" class="dict-filter-pill v-btn-primary px-3 py-1 rounded-full text-xs font-bold">All</button>
+          <button type="button" onclick="setDictFilter('bookmarked')" data-filter="bookmarked" class="dict-filter-pill v-btn-secondary px-3 py-1 rounded-full text-xs font-bold">★ Bookmarked</button>
+          <button type="button" onclick="setDictFilter('has-syn')" data-filter="has-syn" class="dict-filter-pill v-btn-secondary px-3 py-1 rounded-full text-xs font-bold">Has Syn</button>
+          <button type="button" onclick="setDictFilter('has-ant')" data-filter="has-ant" class="dict-filter-pill v-btn-secondary px-3 py-1 rounded-full text-xs font-bold">Has Ant</button>
+          <button type="button" onclick="setDictFilter('needs-review')" data-filter="needs-review" class="dict-filter-pill v-btn-secondary px-3 py-1 rounded-full text-xs font-bold">Needs Review</button>
+        </div>
+      </div>
+
+      <div id="dictionary-list" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 border-t-2" style="background-color: var(--surface); border-color: var(--border);">
+    <div class="max-w-lg mx-auto px-4 py-2 grid grid-cols-3 gap-2">
+      <button type="button" onclick="navigate('home')" data-nav="home" class="nav-btn v-btn-primary py-2 rounded-2xl text-xs font-bold flex flex-col items-center gap-1">
+        <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 32 L32 14 L52 32" /><path d="M18 30 V50 H46 V30" /></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" onclick="navigate('practice')" data-nav="practice" class="nav-btn v-btn-secondary py-2 rounded-2xl text-xs font-bold flex flex-col items-center gap-1">
+        <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 34 L12 16 L25 25 Q32 23 39 25 L52 16 L52 34 Q52 50 32 50 Q12 50 12 34 Z" /><path d="M26 35 L38 35" /></svg>
+        <span>Practice</span>
+      </button>
+      <button type="button" onclick="navigate('dictionary')" data-nav="dictionary" class="nav-btn v-btn-secondary py-2 rounded-2xl text-xs font-bold flex flex-col items-center gap-1">
+        <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14 H30 Q32 14 32 18 V50 Q32 46 28 46 H14 Z" /><path d="M50 14 H34 Q32 14 32 18 V50 Q32 46 36 46 H50 Z" /></svg>
+        <span>My Dictionary <span id="nav-word-count" class="opacity-75">(0)</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Add / Edit Word -->
+  <div id="add-word-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="v-card rounded-3xl w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-word-title" class="font-display text-2xl font-extrabold">Add Word</h3>
+        <button type="button" onclick="closeAddWordModal()" class="v-btn-secondary w-8 h-8 rounded-full font-bold">×</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="input-word" type="text" placeholder="Word" class="v-input flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold focus:outline-none" />
+        <button type="button" onclick="lookupWordMW()" class="v-btn-primary px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap">Lookup M-W</button>
+      </div>
+      <p id="lookup-status" class="text-xs font-medium opacity-80 hidden"></p>
+      <div id="mw-did-you-mean" class="hidden flex flex-wrap gap-1.5"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-bold block mb-1">Part of Speech</label>
+          <input id="input-pos" type="text" class="v-input w-full px-3 py-2 rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Phonetic</label>
+          <input id="input-phonetic" type="text" class="v-input w-full px-3 py-2 rounded-xl text-sm" />
+        </div>
+      </div>
+      <div>
+        <label class="text-xs font-bold block mb-1">All Meanings (one per line)</label>
+        <textarea id="input-meaning" rows="4" class="v-input w-full px-3 py-2 rounded-xl text-sm"></textarea>
+      </div>
+      <div>
+        <label class="text-xs font-bold block mb-1">Examples (one per line)</label>
+        <textarea id="input-example" rows="2" class="v-input w-full px-3 py-2 rounded-xl text-sm"></textarea>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-bold block mb-1">Synonyms</label>
+          <input id="input-synonyms" type="text" placeholder="comma separated" class="v-input w-full px-3 py-2 rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-bold block mb-1">Antonyms</label>
+          <input id="input-antonyms" type="text" placeholder="comma separated" class="v-input w-full px-3 py-2 rounded-xl text-sm" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeAddWordModal()" class="v-btn-secondary px-4 py-2.5 rounded-xl text-sm font-bold">Cancel</button>
+        <button type="button" onclick="saveWordFromModal()" class="v-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Suggest Words -->
+  <div id="suggest-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="v-card rounded-3xl w-full max-w-lg p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-2xl font-extrabold">Suggest Words</h3>
+        <button type="button" onclick="closeSuggestModal()" class="v-btn-secondary w-8 h-8 rounded-full font-bold">×</button>
+      </div>
+      <div id="suggestions-list" class="space-y-2.5"></div>
+      <div class="flex justify-end pt-1">
+        <button type="button" id="refresh-suggest-btn" onclick="loadWordSuggestions()" class="v-btn-primary px-4 py-2 rounded-xl text-xs font-bold">Refresh</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'vocatbulary_app_state_v4';
+
+    const THEMES = [
+      { id: 'seaside-sunset', name: 'Seaside Sunset', swatches: ['#F47358', '#DBBDDC', '#99A5CD', '#451616'] },
+      { id: 'flower-portrait', name: 'Flower Portrait', swatches: ['#EED4D1', '#AF6384', '#976D90', '#323C31'] },
+      { id: 'campus-cat', name: 'Campus Cat', swatches: ['#E9E0B5', '#3C87B1', '#290F0F'] },
+      { id: 'sweet-blue', name: 'Sweet Blue (Dark)', swatches: ['#524480', '#F5EFA8', '#4A6A8A', '#C48EC0'] },
+      { id: 'nightlight', name: 'Nightlight', swatches: ['#FFF8F0', '#FF8811', '#62C370', '#4E0110'] },
+      { id: 'cool-lime', name: 'Cool Lime', swatches: ['#C7D1DD', '#0251B0', '#D1FF42'] },
+      { id: 'calmness', name: 'Calmness', swatches: ['#F5EAD8', '#1F3B60', '#FFC24F'] },
+      { id: 'winter-classic', name: 'Winter Classic', swatches: ['#F6FFEA', '#FFDE97', '#FA855A', '#CA3537', '#61C4DB'] }
+    ];
+
+    const PATTERNS = [
+      { id: 'pat-none', name: 'Solid', masked: false },
+      { id: 'pat-stripes', name: 'Stripes', masked: false },
+      { id: 'pat-plaid', name: 'Plaid', masked: false },
+      { id: 'pat-checkers', name: 'Checkers', masked: false },
+      { id: 'pat-swirls', name: 'Swirls', masked: true },
+      { id: 'pat-stars-bold', name: 'Big Stars', masked: true },
+      { id: 'pat-stars-small', name: 'Small Stars', masked: true },
+      { id: 'pat-cat-doodles', name: 'Cat Doodles', masked: true },
+      { id: 'pat-sparkle-grid', name: 'Sparkle Grid', masked: true },
+      { id: 'pat-dot-grid', name: 'Dot Grid', masked: true }
+    ];
+
+    const DEFAULT_WORDS = [
+      {
+        id: 'w1',
+        word: 'ephemeral',
+        pos: 'adjective',
+        phonetic: '/ih-FEM-er-ul/',
+        meanings: [
+          { pos: 'adjective', definitions: ['Lasting a very short time.', 'Lasting one day only.'], examples: ['The beauty of cherry blossoms is ephemeral.'] }
+        ],
+        meaning: '(adjective) Lasting a very short time.\nLasting one day only.',
+        examples: ['The beauty of cherry blossoms is ephemeral.'],
+        example: 'The beauty of cherry blossoms is ephemeral.',
+        synonyms: ['fleeting', 'brief', 'temporary', 'transient'],
+        antonyms: ['permanent', 'enduring', 'lasting'],
+        bookmarked: true,
+        needsReview: false,
+        createdAt: Date.now() - 300000
+      },
+      {
+        id: 'w2',
+        word: 'resilient',
+        pos: 'adjective',
+        phonetic: '/ri-ZIL-yunt/',
+        meanings: [
+          { pos: 'adjective', definitions: ['Able to withstand or recover quickly from difficult conditions.', 'Able to spring back into shape after bending or stretching.'], examples: ['She remained resilient despite the setbacks.'] }
+        ],
+        meaning: '(adjective) Able to withstand or recover quickly from difficult conditions.',
+        examples: ['She remained resilient despite the setbacks.'],
+        example: 'She remained resilient despite the setbacks.',
+        synonyms: ['tough', 'strong', 'flexible', 'hardy'],
+        antonyms: ['fragile', 'weak', 'vulnerable'],
+        bookmarked: false,
+        needsReview: true,
+        createdAt: Date.now() - 200000
+      },
+      {
+        id: 'w3',
+        word: 'candid',
+        pos: 'adjective',
+        phonetic: '/KAN-did/',
+        meanings: [
+          { pos: 'adjective', definitions: ['Truthful and straightforward; frank.', 'Unposed and natural, especially of a photograph.'], examples: ['Thank you for your candid feedback on the draft.'] }
+        ],
+        meaning: '(adjective) Truthful and straightforward; frank.',
+        examples: ['Thank you for your candid feedback on the draft.'],
+        example: 'Thank you for your candid feedback on the draft.',
+        synonyms: ['honest', 'frank', 'open', 'direct'],
+        antonyms: ['guarded', 'evasive', 'secretive'],
+        bookmarked: true,
+        needsReview: false,
+        createdAt: Date.now() - 100000
+      }
+    ];
+
+    const SUGGESTION_POOL = [
+      { word: 'reluctant', pos: 'adjective', meaning: 'Unwilling and hesitant to do something.' },
+      { word: 'genuine', pos: 'adjective', meaning: 'Truly what something is said to be; authentic.' },
+      { word: 'subtle', pos: 'adjective', meaning: 'Delicate or understated; not immediately obvious.' },
+      { word: 'curious', pos: 'adjective', meaning: 'Eager to know or learn something.' },
+      { word: 'wander', pos: 'verb', meaning: 'Walk or move in a leisurely, casual, or aimless way.' },
+      { word: 'glimpse', pos: 'noun / verb', meaning: 'A momentary or partial view.' },
+      { word: 'hesitate', pos: 'verb', meaning: 'Pause before saying or doing something out of uncertainty.' },
+      { word: 'convince', pos: 'verb', meaning: 'Cause someone to believe firmly in the truth of something.' },
+      { word: 'adapt', pos: 'verb', meaning: 'Become adjusted to new conditions.' },
+      { word: 'ambitious', pos: 'adjective', meaning: 'Having a strong desire and determination to succeed.' },
+      { word: 'cautious', pos: 'adjective', meaning: 'Careful to avoid potential problems or dangers.' },
+      { word: 'compassion', pos: 'noun', meaning: 'Sympathetic concern for the suffering of others.' },
+      { word: 'consequence', pos: 'noun', meaning: 'A result or effect of an action or condition.' },
+      { word: 'contradict', pos: 'verb', meaning: 'Deny the truth of a statement by asserting the opposite.' },
+      { word: 'deliberate', pos: 'adjective', meaning: 'Done consciously and intentionally; unhurried.' },
+      { word: 'emerge', pos: 'verb', meaning: 'Move out of something and come into view.' },
+      { word: 'endure', pos: 'verb', meaning: 'Suffer patiently or last over time.' },
+      { word: 'fragile', pos: 'adjective', meaning: 'Easily broken, damaged, or harmed.' },
+      { word: 'generous', pos: 'adjective', meaning: 'Showing a readiness to give more than is expected.' },
+      { word: 'harsh', pos: 'adjective', meaning: 'Unpleasantly rough, severe, or jarring.' },
+      { word: 'insight', pos: 'noun', meaning: 'A deep understanding of a person or thing.' },
+      { word: 'loyal', pos: 'adjective', meaning: 'Giving firm and constant support.' },
+      { word: 'modest', pos: 'adjective', meaning: 'Unassuming in the estimation of one’s abilities.' },
+      { word: 'neglect', pos: 'verb', meaning: 'Fail to care for properly.' },
+      { word: 'obvious', pos: 'adjective', meaning: 'Easily perceived or understood; clear.' },
+      { word: 'persuade', pos: 'verb', meaning: 'Cause someone to do something through reasoning.' },
+      { word: 'precious', pos: 'adjective', meaning: 'Of great value; not to be wasted carelessly.' },
+      { word: 'predict', pos: 'verb', meaning: 'Estimate that something will happen in the future.' },
+      { word: 'relieve', pos: 'verb', meaning: 'Cause pain, distress, or difficulty to become less severe.' },
+      { word: 'scarce', pos: 'adjective', meaning: 'Insufficient for the demand; hard to find.' },
+      { word: 'shallow', pos: 'adjective', meaning: 'Of little depth.' },
+      { word: 'sincere', pos: 'adjective', meaning: 'Free from pretense or deceit; genuine.' },
+      { word: 'stubborn', pos: 'adjective', meaning: 'Determined not to change one’s attitude or position.' },
+      { word: 'sustain', pos: 'verb', meaning: 'Strengthen or support physically or mentally.' },
+      { word: 'tendency', pos: 'noun', meaning: 'An inclination toward a particular behavior.' },
+      { word: 'thrive', pos: 'verb', meaning: 'Grow or develop well or vigorously.' },
+      { word: 'urgent', pos: 'adjective', meaning: 'Requiring immediate action or attention.' },
+      { word: 'vanish', pos: 'verb', meaning: 'Disappear suddenly and completely.' },
+      { word: 'vulnerable', pos: 'adjective', meaning: 'Susceptible to physical or emotional harm.' },
+      { word: 'wary', pos: 'adjective', meaning: 'Feeling or showing caution about possible dangers.' },
+      { word: 'yield', pos: 'verb', meaning: 'Produce or provide; give way to pressure.' }
+    ];
+
+    let state = {
+      words: [],
+      theme: 'calmness',
+      pattern: 'pat-stripes',
+      customPatterns: [],
+      homeImage: null,
+      gamesPlayed: 0,
+      mwDictKey: '',
+      mwThesKey: ''
+    };
+
+    let currentDictFilter = 'all';
+    let editingWordId = null;
+    let lastLookedUpMeanings = null;
+    let shownSuggestions = new Set();
+
+    let selectedGameMode = null;
+    let selectedWordIds = new Set();
+    let gameWords = [];
+    let gameIndex = 0;
+    let gameScore = 0;
+    let gameTotal = 0;
+
+    let matchLeftSelected = null;
+    let matchPairs = [];
+    let matchedCount = 0;
+
+    /* ==================== STATE & STORAGE ==================== */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.words)) state.words = [...DEFAULT_WORDS];
+          if (!Array.isArray(state.customPatterns)) state.customPatterns = [];
+          if (!THEMES.some(t => t.id === state.theme)) state.theme = 'calmness';
+        } else {
+          state.words = [...DEFAULT_WORDS];
+        }
+      } catch (e) {
+        state.words = [...DEFAULT_WORDS];
+      }
+
+      applyTheme(state.theme, false);
+      applyPattern(state.pattern, false);
+      applyHomeImage();
+
+      const dk = document.getElementById('mw-dict-key-input');
+      const tk = document.getElementById('mw-thes-key-input');
+      if (dk) dk.value = state.mwDictKey || '';
+      if (tk) tk.value = state.mwThesKey || '';
+
+      updateStats();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage full. Remove unused uploads.');
+      }
+      updateStats();
+    }
+
+    function updateStats() {
+      const navCount = document.getElementById('nav-word-count');
+      const totalEl = document.getElementById('stat-total-words');
+      const bmEl = document.getElementById('stat-bookmarked');
+      const playedEl = document.getElementById('stat-games-played');
+      if (navCount) navCount.textContent = `(${state.words.length})`;
+      if (totalEl) totalEl.textContent = String(state.words.length);
+      if (bmEl) bmEl.textContent = String(state.words.filter(w => w.bookmarked).length);
+      if (playedEl) playedEl.textContent = String(state.gamesPlayed);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'v-card px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg pointer-events-auto transition-opacity duration-300';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2200);
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    function navigate(view) {
+      ['home', 'practice', 'dictionary'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('v-btn-primary', active);
+        btn.classList.toggle('v-btn-secondary', !active);
+      });
+      if (view === 'dictionary') renderDictionary();
+      if (view === 'practice') backToPracticeHub();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function speakWord(word) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    /* ==================== THEMES & PATTERNS ==================== */
+    function renderThemeAndPatternPickers() {
+      const themeGrid = document.getElementById('theme-grid');
+      if (themeGrid) {
+        themeGrid.innerHTML = THEMES.map(t => `
+          <button type="button" onclick="applyTheme('${t.id}')" class="p-2.5 rounded-2xl border-2 text-left transition-transform hover:scale-[1.02] ${state.theme === t.id ? 'ring-2 ring-offset-1' : ''}"
+            style="background-color: var(--surface-alt); border-color: ${state.theme === t.id ? 'var(--primary)' : 'var(--border)'};">
+            <div class="flex gap-1 mb-1">
+              ${t.swatches.map(c => `<span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background:${c}"></span>`).join('')}
+            </div>
+            <div class="text-xs font-bold truncate">${t.name}</div>
+          </button>
+        `).join('');
+      }
+
+      const patternGrid = document.getElementById('pattern-grid');
+      if (patternGrid) {
+        const builtInHtml = PATTERNS.map(p => `
+          <button type="button" onclick="applyPattern('${p.id}')" class="px-2.5 py-2.5 rounded-2xl border-2 text-xs font-bold ${state.pattern === p.id ? 'v-btn-primary' : 'v-btn-secondary'}">${p.name}</button>
+        `).join('');
+
+        const customHtml = state.customPatterns.map(cp => `
+          <div class="relative">
+            <button type="button" onclick="applyPattern('${cp.id}')" class="w-full h-10 rounded-2xl border-2 overflow-hidden flex items-center justify-center ${state.pattern === cp.id ? 'ring-2 ring-offset-1' : ''}"
+              style="border-color: var(--border); background-image: url(${cp.dataUrl}); background-size: cover; background-position: center;">
+            </button>
+            <button type="button" onclick="deleteCustomPattern('${cp.id}')" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full border text-[10px] font-bold flex items-center justify-center" style="background: var(--surface); border-color: var(--border);">×</button>
+          </div>
+        `).join('');
+
+        patternGrid.innerHTML = builtInHtml + customHtml;
+      }
+    }
+
+    function applyTheme(themeId, shouldSave = true) {
+      state.theme = themeId;
+      document.body.setAttribute('data-theme', themeId);
+      if (shouldSave) saveState();
+      renderThemeAndPatternPickers();
+    }
+
+    function applyPattern(patternId, shouldSave = true) {
+      state.pattern = patternId;
+      const layer = document.getElementById('bg-pattern-layer');
+      if (!layer) return;
+      layer.className = '';
+      layer.style.backgroundImage = '';
+
+      const builtIn = PATTERNS.find(p => p.id === patternId);
+      if (builtIn) {
+        if (builtIn.masked) {
+          layer.classList.add('pat-masked', builtIn.id);
+        } else {
+          layer.classList.add(builtIn.id);
+        }
+      } else {
+        const custom = state.customPatterns.find(cp => cp.id === patternId);
+        if (custom) {
+          layer.classList.add('pat-custom');
+          layer.style.backgroundImage = `url(${custom.dataUrl})`;
+        } else {
+          layer.classList.add('pat-stripes');
+        }
+      }
+      if (shouldSave) saveState();
+      renderThemeAndPatternPickers();
+    }
+
+    function deleteCustomPattern(id) {
+      state.customPatterns = state.customPatterns.filter(cp => cp.id !== id);
+      if (state.pattern === id) state.pattern = 'pat-stripes';
+      saveState();
+      applyPattern(state.pattern, false);
+    }
+
+    function applyHomeImage() {
+      const img = document.getElementById('home-custom-image');
+      const def = document.getElementById('home-default-cat');
+      const btn = document.getElementById('remove-image-btn');
+      if (!img || !def || !btn) return;
+      if (state.homeImage) {
+        img.src = state.homeImage;
+        img.classList.remove('hidden');
+        def.classList.add('hidden');
+        btn.classList.remove('hidden');
+      } else {
+        img.classList.add('hidden');
+        def.classList.remove('hidden');
+        btn.classList.add('hidden');
+      }
+    }
+
+    function removeHomeImage() {
+      state.homeImage = null;
+      saveState();
+      applyHomeImage();
+    }
+
+    /* ==================== MERRIAM-WEBSTER SETTINGS & LOOKUP ==================== */
+    function toggleMWDrawer() {
+      const body = document.getElementById('mw-drawer-body');
+      const arrow = document.getElementById('mw-drawer-arrow');
+      if (!body || !arrow) return;
+      const isHidden = body.classList.toggle('hidden');
+      arrow.textContent = isHidden ? '▼' : '▲';
+    }
+
+    function saveMWKeys() {
+      const dk = document.getElementById('mw-dict-key-input');
+      const tk = document.getElementById('mw-thes-key-input');
+      state.mwDictKey = (dk?.value || '').trim();
+      state.mwThesKey = (tk?.value || '').trim();
+      saveState();
+      showToast('Merriam-Webster keys saved!');
+    }
+
+    function stripMWTags(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/\{bc\}/g, ': ')
+        .replace(/\{ldquo\}|\{rdquo\}/g, '"')
+        .replace(/\{it\}|\{\/it\}|\{wi\}|\{\/wi\}|\{sc\}|\{\/sc\}|\{b\}|\{\/b\}|\{inf\}|\{\/inf\}|\{sup\}|\{\/sup\}/g, '')
+        .replace(/\{(?:sx|a_link|d_link|et_link|i_link|mat|dxt)\|([^|}]+)(?:\|[^}]*)?\}/g, '$1')
+        .replace(/\{[^}]+\}/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function extractMWExamples(defArr) {
+      const examples = [];
+      function walk(node) {
+        if (!node) return;
+        if (Array.isArray(node)) {
+          if (node[0] === 'vis' && Array.isArray(node[1])) {
+            node[1].forEach(item => {
+              if (item && item.t) {
+                const cleaned = stripMWTags(item.t);
+                if (cleaned) examples.push(cleaned);
+              }
+            });
+            return;
+          }
+          node.forEach(walk);
+        } else if (typeof node === 'object') {
+          Object.values(node).forEach(walk);
+        }
+      }
+      walk(defArr);
+      return Array.from(new Set(examples));
+    }
+
+    async function fetchMerriamWebster(word) {
+      let phonetic = '';
+      let meaningsGrouped = [];
+      const exSet = new Set();
+      const synSet = new Set();
+      const antSet = new Set();
+      let suggestions = [];
+      let notFound = false;
+
+      const dictKey = (state.mwDictKey || '').trim();
+      const thesKey = (state.mwThesKey || '').trim();
+
+      if (!dictKey && !thesKey) {
+        return { missingKey: true, phonetic: '', meanings: [], pos: '', meaning: '', examples: [], example: '', synonyms: [], antonyms: [], suggestions: [], notFound: false };
+      }
+
+      if (dictKey) {
+        try {
+          const res = await fetch(`https://www.dictionaryapi.com/api/v3/references/collegiate/json/${encodeURIComponent(word)}?key=${encodeURIComponent(dictKey)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+              if (typeof data[0] === 'string') {
+                suggestions = data.slice(0, 8);
+                notFound = true;
+              } else {
+                for (const entry of data) {
+                  if (!entry || typeof entry !== 'object') continue;
+                  if (!phonetic && entry.hwi?.prs?.[0]?.mw) {
+                    phonetic = `/${entry.hwi.prs[0].mw}/`;
+                  }
+                  const pos = entry.fl || 'word';
+                  const defs = (entry.shortdef || []).map(d => stripMWTags(d)).filter(Boolean);
+                  const exs = extractMWExamples(entry.def);
+                  exs.forEach(ex => exSet.add(ex));
+                  if (defs.length) {
+                    const existingGroup = meaningsGrouped.find(m => m.pos === pos);
+                    if (existingGroup) {
+                      defs.forEach(d => { if (!existingGroup.definitions.includes(d)) existingGroup.definitions.push(d); });
+                      exs.forEach(e => { if (!existingGroup.examples.includes(e)) existingGroup.examples.push(e); });
+                    } else {
+                      meaningsGrouped.push({ pos, definitions: defs, examples: exs.slice(0, 3) });
+                    }
+                  }
+                }
+              }
+            } else {
+              notFound = true;
+            }
+          }
+        } catch (e) {
+          notFound = true;
+        }
+      }
+
+      if (thesKey) {
+        try {
+          const res = await fetch(`https://www.dictionaryapi.com/api/v3/references/thesaurus/json/${encodeURIComponent(word)}?key=${encodeURIComponent(thesKey)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0 && typeof data[0] === 'object') {
+              for (const entry of data) {
+                (entry.meta?.syns || []).flat().forEach(s => s && synSet.add(String(s).trim().toLowerCase()));
+                (entry.meta?.ants || []).flat().forEach(a => a && antSet.add(String(a).trim().toLowerCase()));
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      const examples = Array.from(exSet).slice(0, 6);
+      const synonyms = Array.from(synSet).slice(0, 12);
+      const antonyms = Array.from(antSet).slice(0, 10);
+      const pos = [...new Set(meaningsGrouped.map(m => m.pos).filter(Boolean))].join(' / ');
+      const meaning = meaningsGrouped.map(m => `(${m.pos}) ${(m.definitions || []).join(' | ')}`).join('\n');
+
+      return { missingKey: false, phonetic, meanings: meaningsGrouped, pos, meaning, examples, example: examples.join('\n'), synonyms, antonyms, suggestions, notFound };
+    }
+
+    async function lookupWordMW() {
+      const wordInput = document.getElementById('input-word');
+      const status = document.getElementById('lookup-status');
+      const dym = document.getElementById('mw-did-you-mean');
+      const word = (wordInput?.value || '').trim();
+      if (!word || !status) return;
+
+      if (dym) {
+        dym.innerHTML = '';
+        dym.classList.add('hidden');
+      }
+      status.textContent = 'Looking up in Merriam-Webster...';
+      status.classList.remove('hidden');
+
+      const data = await fetchMerriamWebster(word);
+      lastLookedUpMeanings = data.meanings;
+
+      if (data.missingKey) {
+        status.textContent = 'Add your Merriam-Webster API key(s) on the Home screen first (or enter manually below).';
+        return;
+      }
+
+      if (data.notFound && data.suggestions.length) {
+        status.textContent = 'Not found in Merriam-Webster — did you mean:';
+        if (dym) {
+          dym.classList.remove('hidden');
+          dym.innerHTML = data.suggestions.map(s => `
+            <button type="button" onclick="pickDidYouMean('${escapeAttr(s)}')" class="v-badge px-2.5 py-1 rounded-full text-xs font-bold hover:opacity-80">${escapeHtml(s)}</button>
+          `).join('');
+        }
+        return;
+      }
+
+      document.getElementById('input-pos').value = data.pos;
+      document.getElementById('input-phonetic').value = data.phonetic;
+      document.getElementById('input-meaning').value = data.meaning;
+      document.getElementById('input-example').value = data.example;
+      document.getElementById('input-synonyms').value = data.synonyms.join(', ');
+      document.getElementById('input-antonyms').value = data.antonyms.join(', ');
+      status.textContent = data.meanings.length ? 'Loaded from Merriam-Webster.' : 'Not found in Merriam-Webster.';
+    }
+
+    function pickDidYouMean(suggestion) {
+      const input = document.getElementById('input-word');
+      if (input) input.value = suggestion;
+      lookupWordMW();
+    }
+
+    /* ==================== ADD / EDIT WORD MODAL ==================== */
+    function openAddWordModal(prefillWord = '') {
+      editingWordId = null;
+      lastLookedUpMeanings = null;
+      document.getElementById('modal-word-title').textContent = 'Add Word';
+      document.getElementById('input-word').value = prefillWord;
+      document.getElementById('input-pos').value = '';
+      document.getElementById('input-phonetic').value = '';
+      document.getElementById('input-meaning').value = '';
+      document.getElementById('input-example').value = '';
+      document.getElementById('input-synonyms').value = '';
+      document.getElementById('input-antonyms').value = '';
+      document.getElementById('lookup-status').classList.add('hidden');
+      document.getElementById('mw-did-you-mean').classList.add('hidden');
+      document.getElementById('add-word-modal').classList.remove('hidden');
+      if (prefillWord && (state.mwDictKey || state.mwThesKey)) {
+        lookupWordMW();
+      }
+    }
+
+    function openEditWordModal(id) {
+      const w = state.words.find(x => x.id === id);
+      if (!w) return;
+      editingWordId = id;
+      lastLookedUpMeanings = w.meanings || null;
+      document.getElementById('modal-word-title').textContent = 'Edit Word';
+      document.getElementById('input-word').value = w.word;
+      document.getElementById('input-pos').value = w.pos || '';
+      document.getElementById('input-phonetic').value = w.phonetic || '';
+      document.getElementById('input-meaning').value = w.meaning || '';
+      document.getElementById('input-example').value = w.example || (w.examples || []).join('\n');
+      document.getElementById('input-synonyms').value = (w.synonyms || []).join(', ');
+      document.getElementById('input-antonyms').value = (w.antonyms || []).join(', ');
+      document.getElementById('lookup-status').classList.add('hidden');
+      document.getElementById('mw-did-you-mean').classList.add('hidden');
+      document.getElementById('add-word-modal').classList.remove('hidden');
+    }
+
+    function closeAddWordModal() {
+      document.getElementById('add-word-modal').classList.add('hidden');
+    }
+
+    function saveWordFromModal() {
+      const word = document.getElementById('input-word').value.trim();
+      const meaning = document.getElementById('input-meaning').value.trim();
+      if (!word || !meaning) return showToast('Enter word and meaning.');
+
+      const examplesArr = document.getElementById('input-example').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const synonyms = Array.from(new Set(document.getElementById('input-synonyms').value.split(',').map(s => s.trim()).filter(Boolean)));
+      const antonyms = Array.from(new Set(document.getElementById('input-antonyms').value.split(',').map(s => s.trim()).filter(Boolean)));
+
+      const entry = {
+        word,
+        pos: document.getElementById('input-pos').value.trim(),
+        phonetic: document.getElementById('input-phonetic').value.trim(),
+        meanings: lastLookedUpMeanings && lastLookedUpMeanings.length
+          ? lastLookedUpMeanings
+          : [{ pos: document.getElementById('input-pos').value.trim() || 'word', definitions: meaning.split('\n').filter(Boolean), examples: examplesArr }],
+        meaning,
+        examples: examplesArr,
+        example: examplesArr.join('\n'),
+        synonyms,
+        antonyms
+      };
+
+      if (editingWordId) {
+        const idx = state.words.findIndex(w => w.id === editingWordId);
+        if (idx !== -1) state.words[idx] = { ...state.words[idx], ...entry };
+        showToast(`Updated "${word}"`);
+      } else {
+        state.words.push({
+          id: 'w_' + Date.now(),
+          ...entry,
+          bookmarked: false,
+          needsReview: true,
+          createdAt: Date.now()
+        });
+        showToast(`Added "${word}"`);
+      }
+
+      saveState();
+      closeAddWordModal();
+      renderDictionary();
+    }
+
+    function toggleBookmark(id) {
+      const w = state.words.find(x => x.id === id);
+      if (!w) return;
+      w.bookmarked = !w.bookmarked;
+      saveState();
+      renderDictionary();
+    }
+
+    function deleteWord(id) {
+      state.words = state.words.filter(w => w.id !== id);
+      saveState();
+      renderDictionary();
+    }
+
+    /* ==================== MY DICTIONARY ==================== */
+    function setDictFilter(filter) {
+      currentDictFilter = filter;
+      document.querySelectorAll('.dict-filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.classList.toggle('v-btn-primary', active);
+        btn.classList.toggle('v-btn-secondary', !active);
+      });
+      renderDictionary();
+    }
+
+    function renderDictionary() {
+      const query = (document.getElementById('dict-search')?.value || '').trim().toLowerCase();
+      const sort = document.getElementById('dict-sort')?.value || 'alpha';
+      const posFilter = document.getElementById('dict-pos-filter')?.value || 'all';
+
+      let list = [...state.words];
+      if (query) list = list.filter(w => w.word.toLowerCase().includes(query) || (w.meaning || '').toLowerCase().includes(query));
+      if (posFilter !== 'all') list = list.filter(w => (w.pos || '').toLowerCase().includes(posFilter));
+      if (currentDictFilter === 'bookmarked') list = list.filter(w => w.bookmarked);
+      if (currentDictFilter === 'has-syn') list = list.filter(w => w.synonyms && w.synonyms.length > 0);
+      if (currentDictFilter === 'has-ant') list = list.filter(w => w.antonyms && w.antonyms.length > 0);
+      if (currentDictFilter === 'needs-review') list = list.filter(w => w.needsReview);
+
+      if (sort === 'alpha') list.sort((a, b) => a.word.localeCompare(b.word));
+      if (sort === 'newest') list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (sort === 'oldest') list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      const container = document.getElementById('dictionary-list');
+      if (!container) return;
+
+      if (!list.length) {
+        container.innerHTML = `<div class="v-card rounded-3xl p-8 text-center font-display text-xl font-bold">No words found</div>`;
+        return;
+      }
+
+      let html = '';
+      let lastLetter = '';
+      list.forEach(item => {
+        if (sort === 'alpha') {
+          const letter = (item.word[0] || '#').toUpperCase();
+          if (letter !== lastLetter) {
+            lastLetter = letter;
+            html += `<div class="font-display text-2xl font-extrabold px-2 pt-2">${letter}</div>`;
+          }
+        }
+
+        const meaningsBlock = Array.isArray(item.meanings) && item.meanings.length
+          ? item.meanings.map(m => `
+              <div class="space-y-1">
+                <span class="v-badge px-2 py-0.5 rounded-full text-[10px] font-bold italic">${escapeHtml(m.pos)}</span>
+                <ul class="list-disc list-inside text-sm space-y-0.5">
+                  ${(m.definitions || []).map(d => `<li>${escapeHtml(d)}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')
+          : `<p class="text-sm whitespace-pre-line">${escapeHtml(item.meaning)}</p>`;
+
+        const exList = Array.isArray(item.examples) && item.examples.length
+          ? item.examples
+          : (item.example ? item.example.split('\n').filter(Boolean) : []);
+
+        html += `
+          <article class="v-card rounded-3xl p-5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display text-2xl font-extrabold">${escapeHtml(item.word)}</h3>
+                ${item.phonetic ? `<span class="text-xs font-mono opacity-75">${escapeHtml(item.phonetic)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="speakWord('${escapeAttr(item.word)}')" class="v-btn-secondary w-8 h-8 rounded-xl flex items-center justify-center" title="Pronounce">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07" /></svg>
+                </button>
+                <button type="button" onclick="toggleBookmark('${item.id}')" class="v-btn-secondary w-8 h-8 rounded-xl flex items-center justify-center text-base" title="Bookmark">${item.bookmarked ? '★' : '☆'}</button>
+                <button type="button" onclick="openEditWordModal('${item.id}')" class="v-btn-secondary px-2.5 h-8 rounded-xl text-xs font-bold">Edit</button>
+                <button type="button" onclick="deleteWord('${item.id}')" class="v-btn-secondary px-2.5 h-8 rounded-xl text-xs font-bold">Del</button>
+              </div>
+            </div>
+            <div class="space-y-2">${meaningsBlock}</div>
+            ${exList.length ? `
+              <div class="space-y-1">
+                ${exList.slice(0, 3).map(ex => `<p class="text-xs italic opacity-85 border-l-2 pl-3" style="border-color: var(--primary);">"${escapeHtml(ex)}"</p>`).join('')}
+              </div>
+            ` : ''}
+            <div class="space-y-1.5 text-xs pt-1">
+              ${item.synonyms?.length ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-bold opacity-75">Syn:</span>
+                  ${item.synonyms.map(s => `<span class="v-badge px-2 py-0.5 rounded-full text-[11px] font-semibold">${escapeHtml(s)}</span>`).join('')}
+                </div>
+              ` : ''}
+              ${item.antonyms?.length ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-bold opacity-75">Ant:</span>
+                  ${item.antonyms.map(a => `<span class="v-badge px-2 py-0.5 rounded-full text-[11px] font-semibold">${escapeHtml(a)}</span>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    /* ==================== SUGGEST WORDS ==================== */
+    function openSuggestModal() {
+      document.getElementById('suggest-modal').classList.remove('hidden');
+      loadWordSuggestions();
+    }
+
+    function closeSuggestModal() {
+      document.getElementById('suggest-modal').classList.add('hidden');
+    }
+
+    function loadWordSuggestions() {
+      const listEl = document.getElementById('suggestions-list');
+      if (!listEl) return;
+
+      const existing = new Set(state.words.map(w => w.word.toLowerCase()));
+      let avail = SUGGESTION_POOL.filter(s => !existing.has(s.word.toLowerCase()) && !shownSuggestions.has(s.word.toLowerCase()));
+      if (avail.length < 5) {
+        shownSuggestions.clear();
+        avail = SUGGESTION_POOL.filter(s => !existing.has(s.word.toLowerCase()));
+      }
+      if (!avail.length) avail = [...SUGGESTION_POOL];
+
+      const batch = shuffle(avail).slice(0, 5);
+      batch.forEach(s => shownSuggestions.add(s.word.toLowerCase()));
+
+      listEl.innerHTML = batch.map(s => `
+        <div class="v-card-alt rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-lg font-bold">${escapeHtml(s.word)}</span>
+              <span class="v-badge px-2 py-0.5 rounded-full text-[10px] font-bold italic">${escapeHtml(s.pos)}</span>
+            </div>
+            <p class="text-xs opacity-80">${escapeHtml(s.meaning)}</p>
+          </div>
+          <button type="button" onclick="closeSuggestModal(); openAddWordModal('${escapeAttr(s.word)}')" class="v-btn-primary px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">+ Add</button>
+        </div>
+      `).join('');
+    }
+
+    /* ==================== BACKUP ==================== */
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'vocatbulary-backup.json';
+      a.click();
+    }
+
+    function exportCSV() {
+      const headers = ['word', 'pos', 'phonetic', 'meaning', 'example', 'synonyms', 'antonyms', 'bookmarked'];
+      const rows = state.words.map(w => headers.map(h => `"${String(Array.isArray(w[h]) ? w[h].join('; ') : (w[h] ?? '')).replace(/"/g, '""')}"`).join(','));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }));
+      a.download = 'vocatbulary.csv';
+      a.click();
+    }
+
+    /* ==================== PRACTICE MODES ==================== */
+    const GAME_META = {
+      'flashcards': 'Flashcards',
+      'multiple-choice': 'Multiple Choice',
+      'match-meaning': 'Match the Meaning',
+      'match-synonym': 'Match the Synonym',
+      'match-antonym': 'Match the Antonym',
+      'write-meaning': 'Write the Meaning',
+      'use-sentence': 'Use It in a Sentence'
+    };
+
+    function backToPracticeHub() {
+      ['practice-hub-view', 'word-selector-view', 'game-stage-view', 'game-score-view'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== 'practice-hub-view');
+      });
+    }
+
+    function openWordSelector(mode) {
+      selectedGameMode = mode;
+      document.getElementById('practice-hub-view').classList.add('hidden');
+      document.getElementById('word-selector-view').classList.remove('hidden');
+      document.getElementById('selector-game-title').textContent = GAME_META[mode];
+      selectedWordIds = new Set(state.words.map(w => w.id));
+      renderSelectorList();
+    }
+
+    function renderSelectorList() {
+      const el = document.getElementById('selector-word-list');
+      if (!el) return;
+      el.innerHTML = state.words.map(w => `
+        <label class="v-card-alt rounded-2xl p-3 flex items-center gap-2.5 cursor-pointer">
+          <input type="checkbox" ${selectedWordIds.has(w.id) ? 'checked' : ''} onchange="toggleSelectWord('${w.id}')" class="w-4 h-4 accent-current" />
+          <span class="font-bold text-sm truncate">${escapeHtml(w.word)} ${w.bookmarked ? '★' : ''}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleSelectWord(id) {
+      if (selectedWordIds.has(id)) selectedWordIds.delete(id);
+      else selectedWordIds.add(id);
+    }
+    function selectAllWords() { selectedWordIds = new Set(state.words.map(w => w.id)); renderSelectorList(); }
+    function selectBookmarkedWords() { selectedWordIds = new Set(state.words.filter(w => w.bookmarked).map(w => w.id)); renderSelectorList(); }
+    function selectReviewWords() { selectedWordIds = new Set(state.words.filter(w => w.needsReview).map(w => w.id)); renderSelectorList(); }
+    function clearSelectedWords() { selectedWordIds.clear(); renderSelectorList(); }
+
+    function startSelectedGame() {
+      let chosen = state.words.filter(w => selectedWordIds.has(w.id));
+      if (selectedGameMode === 'match-synonym') chosen = chosen.filter(w => w.synonyms && w.synonyms.length > 0);
+      if (selectedGameMode === 'match-antonym') chosen = chosen.filter(w => w.antonyms && w.antonyms.length > 0);
+      if (!chosen.length) return showToast('No applicable words.');
+
+      gameWords = shuffle(chosen);
+      gameIndex = 0;
+      gameScore = 0;
+      gameTotal = gameWords.length;
+
+      document.getElementById('word-selector-view').classList.add('hidden');
+      document.getElementById('game-score-view').classList.add('hidden');
+      document.getElementById('game-stage-view').classList.remove('hidden');
+      document.getElementById('active-game-title').textContent = GAME_META[selectedGameMode];
+      renderCurrentGameStep();
+    }
+
+    function updateGameHeader() {
+      document.getElementById('game-progress').textContent = `${Math.min(gameIndex + 1, gameTotal)}/${gameTotal}`;
+      document.getElementById('game-live-score').textContent = `${gameScore}`;
+    }
+
+    function handleFlashcardTap(event) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const relX = (event.clientX - rect.left) / rect.width;
+      const inner = document.getElementById('flashcard-inner');
+      if (relX < 0.28) {
+        showToast('← Missed');
+        gameIndex++;
+        renderCurrentGameStep();
+      } else if (relX > 0.72) {
+        gameScore++;
+        showToast('Got it →');
+        gameIndex++;
+        renderCurrentGameStep();
+      } else if (inner) {
+        inner.classList.toggle('is-flipped');
+      }
+    }
+
+    function renderCurrentGameStep() {
+      if (gameIndex >= gameWords.length) return finishGame();
+      updateGameHeader();
+      const body = document.getElementById('game-body');
+      const current = gameWords[gameIndex];
+
+      if (selectedGameMode === 'flashcards') {
+        body.innerHTML = `
+          <div class="flip-perspective max-w-lg mx-auto relative select-none" onclick="handleFlashcardTap(event)">
+            <div class="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 z-20 text-[10px] font-bold opacity-55">← Missed</div>
+            <div class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 z-20 text-[10px] font-bold opacity-55">Got it →</div>
+            <div id="flashcard-inner" class="flip-inner cursor-pointer">
+              <div class="flip-face v-card-alt rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-3">
+                <h4 class="font-display text-4xl font-extrabold">${escapeHtml(current.word)}</h4>
+                ${current.phonetic ? `<p class="text-sm font-mono opacity-75">${escapeHtml(current.phonetic)}</p>` : ''}
+                <button type="button" onclick="event.stopPropagation(); speakWord('${escapeAttr(current.word)}')" class="v-btn-secondary px-3 py-1.5 rounded-xl text-xs font-bold">Listen</button>
+              </div>
+              <div class="flip-face flip-back v-card-alt rounded-3xl p-6 flex flex-col items-center justify-center text-center space-y-2 overflow-y-auto">
+                <p class="text-sm font-bold whitespace-pre-line">${escapeHtml(current.meaning)}</p>
+                ${current.example ? `<p class="text-xs italic opacity-80 whitespace-pre-line">${escapeHtml(current.example)}</p>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-center gap-4 mt-5">
+            <button type="button" onclick="gameIndex++; renderCurrentGameStep()" class="v-btn-secondary px-5 py-2.5 rounded-xl text-sm font-bold">← Missed</button>
+            <button type="button" onclick="gameScore++; gameIndex++; renderCurrentGameStep()" class="v-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Got it →</button>
+          </div>
+        `;
+      } else if (selectedGameMode === 'multiple-choice') {
+        const distractors = shuffle(state.words.filter(w => w.id !== current.id)).slice(0, 3);
+        const options = shuffle([current, ...distractors]);
+        body.innerHTML = `
+          <div class="space-y-5 max-w-xl mx-auto text-center">
+            <div class="v-card-alt rounded-2xl p-5 text-sm font-semibold whitespace-pre-line">${escapeHtml(current.meaning)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${options.map(opt => `<button type="button" onclick="answerMC('${opt.id}', '${current.id}')" class="v-btn-secondary py-3.5 px-4 rounded-2xl font-display text-xl font-bold">${escapeHtml(opt.word)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (selectedGameMode.startsWith('match-')) {
+        renderMatchingGame(selectedGameMode);
+      } else if (selectedGameMode === 'write-meaning') {
+        body.innerHTML = `
+          <div class="space-y-4 max-w-xl mx-auto">
+            <h4 class="font-display text-4xl font-extrabold text-center">${escapeHtml(current.word)}</h4>
+            <textarea id="ai-answer-input" rows="3" placeholder="Write the meaning..." class="v-input w-full p-4 rounded-2xl text-sm"></textarea>
+            <div id="ai-feedback-box" class="hidden v-card-alt rounded-2xl p-4 text-sm"></div>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="ai-submit-btn" onclick="gradeWriteMeaning()" class="v-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Check</button>
+              <button type="button" id="ai-next-btn" onclick="gameIndex++; renderCurrentGameStep()" class="hidden v-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Next →</button>
+            </div>
+          </div>
+        `;
+      } else if (selectedGameMode === 'use-sentence') {
+        body.innerHTML = `
+          <div class="space-y-4 max-w-xl mx-auto">
+            <h4 class="font-display text-4xl font-extrabold text-center">${escapeHtml(current.word)}</h4>
+            <p class="text-xs text-center opacity-75 whitespace-pre-line">${escapeHtml(current.meaning)}</p>
+            <textarea id="ai-answer-input" rows="3" placeholder="Use it in a sentence..." class="v-input w-full p-4 rounded-2xl text-sm"></textarea>
+            <div id="ai-feedback-box" class="hidden v-card-alt rounded-2xl p-4 text-sm"></div>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="ai-submit-btn" onclick="gradeSentence()" class="v-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Check</button>
+              <button type="button" id="ai-next-btn" onclick="gameIndex++; renderCurrentGameStep()" class="hidden v-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Next →</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerMC(chosenId, rightId) {
+      if (chosenId === rightId) {
+        gameScore++;
+        showToast('Correct!');
+      } else {
+        showToast('Missed');
+      }
+      gameIndex++;
+      renderCurrentGameStep();
+    }
+
+    function renderMatchingGame(mode) {
+      const subset = gameWords.slice(0, 6);
+      gameTotal = subset.length;
+      matchedCount = 0;
+      gameScore = 0;
+      matchLeftSelected = null;
+      matchPairs = subset.map(w => ({
+        id: w.id,
+        left: w.word,
+        right: mode === 'match-meaning' ? w.meaning : mode === 'match-synonym' ? w.synonyms[0] : w.antonyms[0]
+      }));
+      const rightShuffled = shuffle([...matchPairs]);
+      document.getElementById('game-body').innerHTML = `
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-2.5">${matchPairs.map(p => `<button type="button" id="ml-${p.id}" onclick="selectMatchLeft('${p.id}')" class="v-btn-secondary w-full p-3 rounded-2xl text-sm font-bold text-left">${escapeHtml(p.left)}</button>`).join('')}</div>
+          <div class="space-y-2.5">${rightShuffled.map(p => `<button type="button" id="mr-${p.id}" onclick="selectMatchRight('${p.id}')" class="v-btn-secondary w-full p-3 rounded-2xl text-xs text-left whitespace-pre-line">${escapeHtml(p.right)}</button>`).join('')}</div>
+        </div>
+      `;
+    }
+
+    function selectMatchLeft(id) {
+      matchLeftSelected = id;
+      matchPairs.forEach(p => {
+        const b = document.getElementById(`ml-${p.id}`);
+        if (b && !b.disabled) {
+          b.classList.toggle('v-btn-primary', p.id === id);
+          b.classList.toggle('v-btn-secondary', p.id !== id);
+        }
+      });
+    }
+
+    function selectMatchRight(rightId) {
+      if (!matchLeftSelected) return;
+      if (matchLeftSelected === rightId) {
+        gameScore++;
+        matchedCount++;
+        ['ml-', 'mr-'].forEach(pref => {
+          const b = document.getElementById(`${pref}${rightId}`);
+          if (b) {
+            b.disabled = true;
+            b.style.opacity = '0.3';
+          }
+        });
+        updateGameHeader();
+        matchLeftSelected = null;
+        if (matchedCount >= gameTotal) setTimeout(finishGame, 350);
+      } else {
+        showToast('Try again');
+      }
+    }
+
+    async function callGeminiEval(promptText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+      });
+      if (!res.ok) throw new Error('Eval unavailable');
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
+
+    async function gradeWriteMeaning() {
+      const current = gameWords[gameIndex];
+      const ans = document.getElementById('ai-answer-input').value.trim();
+      const box = document.getElementById('ai-feedback-box');
+      if (!ans) return;
+      document.getElementById('ai-submit-btn').classList.add('hidden');
+      box.classList.remove('hidden');
+      box.textContent = 'Checking...';
+
+      let passed = false;
+      let feedback = '';
+      try {
+        const raw = await callGeminiEval(`Word: "${current.word}". Reference meanings: "${current.meaning}". User wrote: "${ans}". Grade LENIENTLY for general meaning. Reply ONLY JSON: {"correct":true/false,"feedback":"1 short sentence"}`);
+        const p = JSON.parse(raw.replace(/```json|```/g, '').trim());
+        passed = !!p.correct;
+        feedback = p.feedback || current.meaning;
+      } catch (e) {
+        const stopWords = new Set(['the', 'and', 'for', 'that', 'with', 'from', 'very', 'into', 'have', 'this']);
+        const refWords = (current.meaning + ' ' + (current.synonyms || []).join(' ')).toLowerCase().split(/\W+/).filter(w => w.length > 3 && !stopWords.has(w));
+        const userWords = ans.toLowerCase().split(/\W+/).filter(w => w.length > 2);
+        passed = userWords.some(uw => refWords.includes(uw));
+        feedback = current.meaning;
+      }
+
+      if (passed) gameScore++;
+      updateGameHeader();
+      box.innerHTML = `<div class="font-bold">${passed ? 'Correct!' : 'Missed'}</div><div class="text-xs mt-1 whitespace-pre-line">${escapeHtml(feedback)}</div>`;
+      document.getElementById('ai-next-btn').classList.remove('hidden');
+    }
+
+    async function gradeSentence() {
+      const current = gameWords[gameIndex];
+      const sentence = document.getElementById('ai-answer-input').value.trim();
+      const box = document.getElementById('ai-feedback-box');
+      if (!sentence) return;
+      document.getElementById('ai-submit-btn').classList.add('hidden');
+      box.classList.remove('hidden');
+      box.textContent = 'Checking...';
+
+      let passed = false;
+      let feedback = '';
+      try {
+        const raw = await callGeminiEval(`Evaluate usage of "${current.word}" (${current.meaning}) in: "${sentence}". Reply ONLY JSON: {"correct":true/false,"feedback":"1-2 short lines"}`);
+        const p = JSON.parse(raw.replace(/```json|```/g, '').trim());
+        passed = !!p.correct;
+        feedback = p.feedback || '';
+      } catch (e) {
+        passed = sentence.toLowerCase().includes(current.word.toLowerCase()) && sentence.split(/\s+/).length >= 4;
+        feedback = passed ? 'Good sentence!' : `Include "${current.word}" in a full sentence.`;
+      }
+
+      if (passed) gameScore++;
+      updateGameHeader();
+      box.innerHTML = `<div class="font-bold">${passed ? 'Pass!' : 'Retry'}</div><div class="text-xs mt-1">${escapeHtml(feedback)}</div>`;
+      document.getElementById('ai-next-btn').classList.remove('hidden');
+    }
+
+    function finishGame() {
+      state.gamesPlayed++;
+      saveState();
+      document.getElementById('game-stage-view').classList.add('hidden');
+      document.getElementById('game-score-view').classList.remove('hidden');
+      const pct = gameTotal ? Math.round((gameScore / gameTotal) * 100) : 0;
+      document.getElementById('score-headline').textContent = `${pct}%`;
+      document.getElementById('score-value').textContent = `${gameScore}/${gameTotal}`;
+      document.getElementById('score-cat-graphic').innerHTML = `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 ${pct > 70 ? 'animate-float' : ''}" fill="none" stroke="var(--text)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 58 L24 28 L44 42 Q60 36 76 42 L96 28 L96 58 Q96 96 60 96 Q24 96 24 58 Z" fill="var(--surface-alt)" />
+          ${pct > 70 ? '<path d="M40 58 Q46 50 52 58 M68 58 Q74 50 80 58" /><path d="M52 72 Q60 80 68 72" />' : '<circle cx="46" cy="58" r="3" fill="var(--text)" /><circle cx="74" cy="58" r="3" fill="var(--text)" /><path d="M54 72 Q60 76 66 72" />'}
+        </svg>
+      `;
+      if (pct > 70) launchConfetti();
+    }
+
+    function launchConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      const st = getComputedStyle(document.body);
+      const colors = [
+        st.getPropertyValue('--confetti-1'),
+        st.getPropertyValue('--confetti-2'),
+        st.getPropertyValue('--confetti-3'),
+        st.getPropertyValue('--confetti-4')
+      ].map(s => s.trim()).filter(Boolean);
+
+      const ps = Array.from({ length: 120 }, () => ({
+        x: Math.random() * c.width,
+        y: -20 - Math.random() * 200,
+        color: colors[Math.floor(Math.random() * colors.length)] || '#FFC24F',
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        r: Math.random() * 360
+      }));
+
+      let f = 0;
+      function draw() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ps.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.r += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-4, -3, 8, 6);
+          ctx.restore();
+        });
+        if (++f < 170) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* ==================== HELPERS ==================== */
+    function shuffle(a) {
+      const b = [...a];
+      for (let i = b.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [b[i], b[j]] = [b[j], b[i]];
+      }
+      return b;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function escapeAttr(s) {
+      return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    /* ==================== INIT ==================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      navigate('home');
+
+      const bgUpload = document.getElementById('bg-upload-input');
+      if (bgUpload) {
+        bgUpload.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              const maxDim = 360;
+              const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+              const newId = 'cp_' + Date.now();
+              state.customPatterns.push({ id: newId, name: 'Custom', dataUrl });
+              applyPattern(newId, true);
+              showToast('Saved to Patterns!');
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const imgUpload = document.getElementById('image-upload-input');
+      if (imgUpload) {
+        imgUpload.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.homeImage = reader.result;
+            saveState();
+            applyHomeImage();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const importInput = document.getElementById('import-json-input');
+      if (importInput) {
+        importInput.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const p = JSON.parse(r.result);
+              if (Array.isArray(p.words)) {
+                state = { ...state, ...p };
+                saveState();
+                applyTheme(state.theme, false);
+                applyPattern(state.pattern, false);
+                applyHomeImage();
+                renderDictionary();
+                showToast('Restored!');
+              }
+            } catch (err) {
+              showToast('Invalid JSON file.');
+            }
+          };
+          r.readAsText(file);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
